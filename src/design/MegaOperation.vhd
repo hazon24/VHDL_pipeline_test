@@ -24,12 +24,13 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity MegaOperation is
     port (
-        clk     : in  std_logic;
-        reset   : in  std_logic;
-        input_a : in  std_logic_vector(31 DOWNTO 0);
-        input_b : in  std_logic_vector(31 DOWNTO 0);
-        input_c : in  std_logic_vector(31 DOWNTO 0);
-        result  : out std_logic_vector(31 DOWNTO 0)
+        clk : in std_logic;
+        reset : in std_logic;
+        input_a : in std_logic_vector(31 DOWNTO 0);
+        input_b : in std_logic_vector(31 DOWNTO 0);
+        input_c : in std_logic_vector(31 DOWNTO 0);
+        
+        result : out std_logic_vector(31 DOWNTO 0)
     );
 end MegaOperation;
 
@@ -37,17 +38,19 @@ architecture Behavioral of MegaOperation is
 
     component adder is
         port(
-            input_a : in  unsigned(31 DOWNTO 0);
-            input_b : in  unsigned(31 DOWNTO 0);
-            result  : out unsigned(31 DOWNTO 0)
+            input_a : in unsigned(31 DOWNTO 0);
+            input_b : in unsigned(31 DOWNTO 0);
+            
+            result : out unsigned(31 DOWNTO 0)
         );
     end component;
 
     component multiplier is
         port(
-            input_a : in  unsigned(31 DOWNTO 0);
-            input_b : in  unsigned(31 DOWNTO 0);
-            result  : out unsigned(31 DOWNTO 0)
+            input_a : in unsigned(31 DOWNTO 0);
+            input_b : in unsigned(31 DOWNTO 0);
+            
+            result : out unsigned(31 DOWNTO 0)
         );
     end component;
 
@@ -61,9 +64,9 @@ begin
 
     multi_inst : multiplier
         port map(
-            input_a                    => unsigned(input_a),
-            input_b                    => unsigned(input_b),
-            std_logic_vector(result)   => inner_1
+            input_a => unsigned(input_a),
+            input_b => unsigned(input_b),
+            std_logic_vector(result) => inner_1
         );
 
     flip_flop_1 : process(clk, reset)
@@ -86,9 +89,9 @@ begin
 
     adder_inst : adder
         port map(
-            input_a                    => unsigned(inner_2),
-            input_b                    => unsigned(inner_3),
-            std_logic_vector(result)   => inner_4
+            input_a => unsigned(inner_2),
+            input_b => unsigned(inner_3),
+            std_logic_vector(result) => inner_4
         );
 
     flip_flop_3 : process(clk, reset)
